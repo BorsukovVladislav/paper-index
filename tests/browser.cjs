@@ -1,0 +1,56 @@
+// Optional end-to-end checks. Run from repository root with Playwright available.
+const {chromium} = require('playwright');
+const {pathToFileURL} = require('node:url');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+(async()=>{
+  const browser = await chromium.launch({channel:'chrome',headless:true});
+  try {
+    const page = await browser.newPage({viewport:{width:1140,height:770},deviceScaleFactor:1.35});
+    const errors = [];
+    page.on('pageerror',err=>errors.push(err.message));
+    page.setDefaultTimeout(4000);
+    const shot = name=>page.screenshot({path:'docs/'+name+'.png'});
+    const tab = v=>page.click('[data-view="'+v+'"]');
+    const first = v=>page.locator('article [data-action="'+v+'"]').first().click();
+    const text = sel=>page.locator(sel).first().innerText();
+    await page.goto(pathToFileURL('index.html').href);
+    assert.match(await text('#count'),/144/);
+    await page.selectOption('#profile','science');
+    await shot('profile');
+    await page.selectOption('#profile','personal');
+    await tab('all');
+    await page.fill('#query','Википедии');
+    await page.selectOption('#topic','nlp');
+    await shot('search');
+    await page.click('[data-id="785d127f3f5be332"][data-action="like"]');
+    await tab('feed');
+    assert.match(await text('h3'),/сложности графовых/);
+    await shot('before');
+    await first('dislike');
+    await page.fill('#nlp','2');
+    assert.match(await text('h3'),/Обработка текстов и сообщений/);
+    await shot('feed');
+    await first('open');
+    await shot('detail');
+    await page.click('dialog [data-action="save"]');
+    await page.reload();
+    await tab('history');
+    assert.equal(await page.locator('article').count(),2);
+    await shot('history');
+    await tab('saved');
+    assert.equal(await page.locator('article').count(),1);
+    const [download] = await Promise.all([page.waitForEvent('download'),page.click('#export')]);
+    assert.match(fs.readFileSync(await download.path(),'utf8'),/TY  - JOUR[\s\S]+Обработка текстов и сообщений/);
+    await shot('saved');
+    await page.selectOption('#profile','math');
+    await tab('saved');
+    assert.equal(await page.locator('h3').count(),0);
+    await tab('feed');
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await shot('mobile');
+    assert.deepEqual(errors,[]);
+    console.log('OK: 144 records, search, feedback, ranking, dialog, persistence, RIS, profile isolation, mobile');
+  } finally { await browser.close(); }
+})().catch(err=>{console.error(err);process.exitCode=1;});
