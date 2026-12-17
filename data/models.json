@@ -1,0 +1,20 @@
+{
+  "embedding": {
+    "name": "multilingual-e5-small",
+    "variant": "ONNX int8 (Xenova)",
+    "path": "models/e5/model.onnx",
+    "dimension": 384,
+    "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+    "source": "https://huggingface.co/Xenova/multilingual-e5-small",
+    "upstream": "https://huggingface.co/intfloat/multilingual-e5-small",
+    "license": "MIT"
+  },
+  "generator": {
+    "name": "Qwen2.5-1.5B-Instruct",
+    "variant": "GGUF Q4_K_M",
+    "path": "models/qwen.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "license": "Apache-2.0"
+  }
+}

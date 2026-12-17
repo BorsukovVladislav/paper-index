@@ -1,0 +1,957 @@
+@prefix ex: <https://example.org/publications#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:code a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+ex:fromSource a owl:ObjectProperty ;
+    rdfs:domain ex:Publication ;
+    rdfs:range ex:Dataset .
+
+ex:hasRead a owl:ObjectProperty ;
+    rdfs:domain ex:Reader ;
+    rdfs:range ex:Publication .
+
+ex:hasTopic a owl:ObjectProperty ;
+    rdfs:domain ex:Publication ;
+    rdfs:range ex:Topic .
+
+ex:interestedIn a owl:ObjectProperty ;
+    rdfs:domain ex:Reader ;
+    rdfs:range ex:Topic .
+
+ex:ontology a owl:Ontology ;
+    rdfs:label "Рекомендации русскоязычных публикаций"@ru .
+
+ex:publication-00b4dd0334918b36 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Индикаторы тематических взаимосвязей отраслей науки и информационно-компьютерных технологий в начале XXI века"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-00f65842d17066b8 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Индикаторы тематических взаимосвязей науки и технологий: от текста к числам"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-02801b0109ddfa51 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Фильтрация помех и анализ характеристик фильтров на основе адаптивных алгоритмов и нейронной сети adaline"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-02a4b1889125bf83 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Анализ методов обработки текстовой информации"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-042247aa964809e7 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Повышение эффективности компьютерной модельной диагностики с помощью искусственной нейронной сети"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-043eebc6a8662820 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Сжатие геофизических данных с применением вейвлет-преобразования и нейронных сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-04d1d92c685355a7 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Применение машинного обучения к ранжированию инцидентов на Московской железной дороге"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-05b70b5e35000fc3 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Контроль знаний студентов на основе нейронных сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-06c70a0aa08fda48 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Графовая модель контроля и анализа состояния защиты информации"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-0702175b98159853 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Прямые мультипликативные методы для разреженных матриц. Линейное программирование"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-071128d07352f372 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Виброакустический способ и диагностический комплекс для определения дефектов трубопроводов с использованием нейронной сети"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-07c38f6d6bb4ee86 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Лексикографические ресурсы для автоматической обработки текстов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-07df8f91b6258c69 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Декларативные структуры знаний в проблемно-ориентированных системах искусственного интеллекта"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-08fdc630d0f015ef a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Универсальный симулятор, базирующийся на технологии искусственных нейронных сетей, способный работать на параллельных машинах"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-0a70feb7554b92fe a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Методы синтеза полигауссовских искусственных нейронных сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-0b07f167027a3486 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Логика высказываний на основе алгебраической системы, включающая традиционную силлогистику"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-0bc899cc6e4a4c70 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Объем порции пошаговой подсказки и эффективность интерфейса пользователя системы поиска по ключевому слову"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-0c65bdf394f97901 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Устранение циклов во вторичной структуре алгебраической байесовской сети на основе анализа ее четвертичной структуры"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-0d0dd11c7ccf11dd a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Численные методы интегрирования уравнений движения многокомпонентных механических систем, основанные на методах прямого интегрирования уравнений динамики метода конечных элементов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-0d0f8a343079d821 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Методика построения системы управления технологическим процессом биологической очистки сточных вод на основе гибридных нейронных сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-0f3bec58e071401c a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Искусственная нейронная сеть как измерительный инструмент адекватности модели с адаптивным классом точности"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-0f8740bcc982bc1e a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Классификация радиолокационных объектов по их изображениям с использованием искусственных нейронных сетей нестандартного вида"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-124bab23de903a9a a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Применение высокопроизводительного вычислительного комплекса к анализу информационной динамики нейронных сетей мозга"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-12d20ba26fe3d9b5 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Третичная структура алгебраическое байесовской сети"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-12e2c1e4886c22fb a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Определение заимствований в тексте без указания источника"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-153f5cd3a2cc9aa1 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Информационные системы в управлении радиационным риском"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-157ddc38520a81c8 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Проектирование устойчивых телекоммуникационных сетей с использованием многокритериальной оптимизации"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-15c91e7c67a7d01d a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Пожар на конфигурационном графе со случайными переходами огня по ребрам"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-161b747a05d5b07c a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Декодирование последовательности состояний бинарной скрытой марковской модели, представленной в виде алгебраической байесовской сети, по последовательности наблюдений"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-19cec8be026d000a a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Иерархический подход в разработке программного комплекса моделирования процессов прокатки"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-1a88d186865740eb a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Концепция адаптивной защиты информационно-телекоммуникационных систем на основе парадигм нервных и нейронных сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-1bcd9509ab004e38 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Интеллектуализованный интерфейс пользователя информационно-поисковой системы в задаче поиска по ключевому слову (\"образцу\") с упреждающей подсказкой"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-20bfd94d62079015 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Разработка обучающей программы «Решение текстовых задач по алгебре»"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-216db315a5e1d4cb a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Построение машинно-читаемого словаря на основе русского викисловаря"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-217183fa13178bbf a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Разностные схемы для уравнения переноса, удовлетворяющие обобщенному условию аппроксимации"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-2530b8dcf9dff876 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Моделирование и оптимизация проектирования процессов непрерывной полимеризации"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-254f488c9923a60c a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Программирование объектов векторной алгебры и стереометрии в системе компьютерной математики Maple"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-2642c4455b0b6e88 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Метод численного решения одной стационарной задачи гидродинамики в конвективной форме в $L$-образной области"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-26e8b61f9f51df53 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Априорная поправка в ньютоновских методах оптимизации"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-284d98596063bec3 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Численные расчеты по математической модели оценивания вероятности возникновения сбоя функционирования бизнес-процесса КТПП авиастроительного предприятия"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-29198cdf06707169 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Разновидности глубоких искусственных нейронных сетей для систем распознавания речи"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-2a2088f4a6ff9846 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Метод двойного описания над полем алгебраических чисел"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-2b78a05b5aac587f a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Компаративный анализ клик минимальных графов смежности алгебраических байесовских сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-2d184c58129e5039 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Декомпозиция графовых моделей информационных систем"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-2ee20ad759b799bf a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Численное исследование модели энергетической системы"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-32a677fbcc35bf88 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Многокритериальная оптимизация заготовительных технологических процессов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-3463d12e6ca7fe81 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Подходы к устранению цикличности первичной структуры алгебраической байесовской сети"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-3492452c9375bdf6 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Об устойчивости конфигурационных графов в случайной среде"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-38308a6f572a8297 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Метод многокритериальной оптимизации мехатронной системы на основе равновесно-арбитражного компромисса"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-39214ed3a85aa2a8 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Метод вероятностно-алгебраического моделирования транспортных систем сообщения"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-3a2b81570efc8ec6 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Интегрирование систем обыкновенных дифференциальных уравнений с малым параметром, допускающих приближенные алгебры Ли"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-3a63ad1c08faac91 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "О методах переноса глубокого обучения в задачах классификации биомедицинских изображений"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-3ad0fd61c9814f63 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Обработка текстов и сообщений на естественном языке в информационных системах"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-3d0c0ff2e9963b99 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Граф ациклических орграфов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-3e804d63ab77874d a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Исследование моделей информационного поиска"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-416b0d4cbbd46837 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Сравнение аналитического и численного методов расчета моментов распределения времени пребывания заявок в сетях массового обслуживания"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-4502a8bd372a80eb a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Численное решение задачи планирования производства при динамическом снижении трудоёмкости"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-487ba34538aa2158 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Относительная производительность ускоренного ввода ключевого слова в поисковой системе с пошаговой подсказкой"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-48f1f067fda2a8dd a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Алгоритм генерации тезаурусных расширений для корпоративного информационного поиска"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-4cf072e970719d3e a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Когнитивный подход к постановке задачи линейного программирования схемы поставки металлопродукции"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-4e1633f83a4f8bbf a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Алгоритм передачи виртуального свидетельства, сохраняющий свойство глобальной непротиворечивости ациклической алгебраической байесовской сети"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-4f2ea6f3de5693db a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Когнитивно-лингвистические представления в системах обработки текстов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-4f39450fc6658b78 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Применение моделей дискретной оптимизации для разработки автоматизированной системы контроля знаний"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-4fc7dc5820e4f7bb a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Алгебраические байесовские сети: нелинейная задача оптимизации в локальном апостериорном выводе при атомарном стохастическом свидетельстве"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-5048fa173f3228c2 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Удаленные вычисления через Web-сервер Matlab как система массового обслуживания"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-513d063092fcb0d9 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Алгоритм выявления ацикличности первичной структуры алгебраической байесовской сети на основе оценки числа ребер в минимальном графе смежности"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-54f0637cef0a1143 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Весовой векторный метод конечных элементов и его приложения"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-55b6902ce4ef2c13 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Моделирование вида структурного элемента гибких тканых композитов при статическом растяжении с применением метода конечных элементов в ANSYS"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-563e392ef6451cbb a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Преобразование первичной структуры алгебраической байесовской сети к ациклической с сохранением вероятностной семантики"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-5766f8925d825a89 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Уточнение оценок вероятностей при локальном апостериорном выводе в алгебраической байесовской сети в случае неточного свидетельства"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-57ab764939a1a917 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Математическая модель и метод оптимизации содержания проекта с точки зрения времени и стоимости его выполнения"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-58159535fe521b51 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Понятие торакса в применении к исследованию графов смежности алгебраических байесовских сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-58580654da4b6eb6 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Гибридный метод обучения сверточных нейронных сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-5aed378e9c86be0b a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Интерактивная процедура многокритериальной оптимизации при составлении календарных планов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-5b9f401acaecc88f a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Персональный когнитивный ассистент: концепция и принципы работы"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-5e4cd0cb4ad1546c a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Методика обеспечения комфортного состояния микроклимата умного дома с использованием ансамбля нечетких искусственных нейронных сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-5e66dfcc5744dd06 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Конечноэлементное моделирование стержневых систем как инструмент междисциплинарной интеграции в инженерном образовании"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-612e3dbbb94cf268 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Об опорных множествах ациклических и транзитивных ориентированных графов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-613a32ca4c0eabcd a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Организация управления сетями хранения и обработки данных на основе непосредственной интерпретации логико-алгебраических спецификаций"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-61d6711fa79719f2 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Обучение больших гибридных нейронных сетей для прогнозирования временных рядов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-64845aa4491a1084 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Граф рефлексивно-транзитивных отношений и граф конечных топологий"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-6603215847d19f1c a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Задача эффективной кластеризации текстовой выборки в зависимости от различной параметризации этой выборки"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-664fceae25cdc9d6 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Топологическое моделирование сетей связи"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-66a3e2cf875c9ce2 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Прикладные аспекты использования алгоритмов ранжирования для ориентированных взвешенных графов (на примере графов социальных сетей)"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-67b7855a2363d734 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Алгоритм распознавания простых графов коллективом агентов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-688a3f879764eed7 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Обоснование гипотезы об оптимальных оценках скорости сходимости численных методов выпуклой оптимизации высоких порядков"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-68d9aa39053d1566 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Исследование возможности повышения точности распознавания нейронной сети при фиксированном числе активных нейронов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-68e1e85e7ffceca8 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Предварительная декомпозиция задач дискретной оптимизации для ускорения алгоритма ветвей и границ в распределенной вычислительной среде"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-6939e523b70b1c59 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Модель случайных графов для описания взаимодействий в сети"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-6988cd88e63bfa59 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Организация прикладного сервиса решения систем линейных алгебраических уравнений на вычислительном кластере"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-6a15ba4d123aa394 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Пространственно-временные преобразования при распараллеливании линейных программ"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-6d1dcc1235a421a2 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Вариационная оптимизация модели глубокого обучения с контролем сложности"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-6d44faf2eca65549 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Интеграция технологии ГИС и метода редукции графов для анализа транспортных сетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-7014481a4af24ceb a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Об одной статистической задаче для случайных графов Интернет-типа"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-7038de7282372547 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Методы навигации при визуализации графов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-708cfc9d06aaadcc a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Аналитическая текстология в системах интеллектуальной обработки неструктурированных данных"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-74e761d600c5dc02 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Алгоритмы приближенного решения задачи назначения «технологического окна» на участках железнодорожной сети"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-785d127f3f5be332 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Меры семантической близости статей Википедии и их применение к обработке текстов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-7a346199314cdf9b a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Логико-алгебраические модели и методы в проектировании функциональной архитектуры распределенных систем хранения и обработки данных"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-7fb217c726696fdf a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Имитационная модель системы информационного поиска в объектно-реляционных базах данных"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-8032741285092c9a a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Учет неизвестных слов в вероятностной тематической модели"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-8170fdc4ce8599b5 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Современные особенности развития систем компьютерной алгебры"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-835293d4016376ad a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Использование разностных схем для уравнения переноса со стоком при моделировании энергосетей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-855883e534a27c61 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Методы анализа гиперссылок при информационном поиске в глобальной сети"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-85d5270af161b69a a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Оптимизация структуры сетей глубокого обучения"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-8759f1af24c0cee4 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Использование гибридных вычислительных систем для численного моделирования волновых полей"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-89189f83360d0a11 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Метод оценки эффективности сжатия матриц данных в процедурах рандомизированного машинного обучения"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-89d95060c0d46f39 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Оптимизация гиперпараметров нейронных сетей с использованием высокопроизводительных вычислений для предсказания осадков"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:publication-8f14f89047aae93e a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Метод многокритериальной оптимизации управляемых систем с распределенными параметрами"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-903034aad6796e31 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Применение концептуальных графов при полнотекстовом поиске по длинным запросам"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-921ff5aa3ba1fd16 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Метод информационного поиска на основе динамической расширяемой базы знаний"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-92c6a6e7255bd85d a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Процедурное программирование, операторы ветвления и циклов в системе компьютерной алгебры"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-9397d89a1a42550b a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Многокритериальная оптимизация параметров пневмомотора на основе его детализированной математической модели"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-93d86aec1c976d41 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "К вопросу об обеспечении качества обработки сложнопрофильных деталей на станках с изменяющимися элементами"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-96787280cde3d244 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Логико-вероятностная модель пошаговой подсказки в интерфейсе пользователя поисковой системы по ключевому слову"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-a0f1fcacc682d87a a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Common lisp версия системы компьютерной алгебры reduce"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-a186ca7ee3a4044a a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Оценивание альтернатив по полезности как завершающий этап их многокритериальной оптимизации"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-a2f2d9c03ec84932 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Система алгоритмов синтеза подмножеств минимальных графов смежности"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-a466b42d5c446250 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Параллельное представление локального элиминационного алгоритма для ускорения решения разреженных задач дискретной оптимизации"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-affa49831f774e34 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Разработка и применение моделей дискретной оптимизации при формировании тестов по информатике"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-b1811a2d3ab31095 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Программное обеспечение для стереовизуализации результатов конечно-элементного моделирования"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-b3b832ee52f0a14c a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Нечеткая многокритериальная оптимизация на основе линейного программирования"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-b551cbc7c4645d23 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Методика оценки семантической сложности графовых моделей учебных элементов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-b602138e52350c3a a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Задача маршрутизации трафика на графе сети MPLS с одноадресными соединениями"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-b62ac2101d47520b a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Методы и распределенная программная инфраструктура для численного решения задачи поиска молекулярных кластеров с минимальной энергией"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-b721596747a509d0 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Модификация модели представления информационных объектов с использованием ориентированных графов в реляционных базах данных"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-b8cc1c912b8f2524 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Применение эвристических алгоритмов для автоматического размещения графов на плоскости"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-ba53a35c22f5160a a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Численный метод решения второй начально-краевой задачи для многомерного псевдопараболического уравнения третьего порядка"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-bf3d67ab64ee46d9 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Модель и метод многокритериальной оптимизации содержания проекта при нечетких исходных данных"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-bfa1ef05a032d986 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Компьютерная система вероятностно-алгебраического моделирования сложных систем со многими состояниями"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-c8275e76b6ceb191 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Реинжиниринг системы компьютерной алгебры аналитик"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-c8776cf6a2c6445c a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Подход к разбиению сверхбольших графов с помощью параллельных СУБД"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-d824fa754c0cdbb6 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Ориентированные графы в реляционных базах данных"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-da5886adb8efb9a0 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Реализация программного алгебро-геометрического кодека с применением алгоритма Сакаты"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-algebra .
+
+ex:publication-dae34e72e69de82a a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Об аналитико-численном методе моделирования процессов теплопередачи в $p$-мерных областях сложной геометрии"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-db955bbca02fdd45 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Метод возможных направлений в задачах нелинейного программирования для биматричных игр"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:publication-ebc4357668577a82 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Разработка алгоритма численного решения задачи оптимального управления инвестициями в закрытой динамической модели трехсекторной экономики"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-efab3d4760ee0da6 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Культура информационного поиска в автоматизированных библиотечноинформационных системах"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-nlp .
+
+ex:publication-f11ebcf8b6140710 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Метод моделирования квантовых вычислений на основе QuIDD-графов"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-graphs .
+
+ex:publication-f4d6e51be13250cd a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Методика обратного проектирования оптимального контура заготовки для штамповки коробчатых изделий"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-f93338f8b36e347f a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Применение метода конечных элементов для моделирования эволюционных процессов теплопроводности в облученных электронными пучками полярных диэлектриках"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-fde4e96c839aa5cf a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Аксиоматика методов многокритериальной оптимизации на конечном множестве альтернатив"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-optim .
+
+ex:reader-computing a owl:NamedIndividual,
+        ex:Reader ;
+    rdfs:label "Машинное обучение и тексты"@ru ;
+    ex:hasRead ex:publication-04c330b620b6811b ;
+    ex:interestedIn ex:topic-ml,
+        ex:topic-nlp .
+
+ex:reader-mathematics a owl:NamedIndividual,
+        ex:Reader ;
+    rdfs:label "Прикладная математика"@ru ;
+    ex:hasRead ex:publication-038af9a3d8896ba1 ;
+    ex:interestedIn ex:topic-algebra,
+        ex:topic-numerical .
+
+ex:relatedTo a owl:ObjectProperty ;
+    rdfs:domain ex:Topic ;
+    rdfs:range ex:Topic .
+
+ex:publication-038af9a3d8896ba1 a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Численные методы решения уравнения теплопроводности с запаздыванием"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-numerical .
+
+ex:publication-04c330b620b6811b a owl:NamedIndividual,
+        ex:Publication ;
+    rdfs:label "Алгоритм выбора структурных параметров искусственной нейронной сети и объема обучающей выборки при аппроксимации поведения динамического объекта"@ru ;
+    ex:fromSource ex:dataset-keyphrases-cs-math-ru ;
+    ex:hasTopic ex:topic-ml .
+
+ex:Dataset a owl:Class .
+
+ex:Reader a owl:Class .
+
+ex:Topic a owl:Class .
+
+ex:topic-graphs a owl:NamedIndividual,
+        ex:Topic ;
+    rdfs:label "Теория графов"@ru ;
+    ex:code "graphs" ;
+    ex:relatedTo ex:topic-optim .
+
+ex:topic-ml a owl:NamedIndividual,
+        ex:Topic ;
+    rdfs:label "Машинное обучение"@ru ;
+    ex:code "ml" ;
+    ex:relatedTo ex:topic-nlp,
+        ex:topic-optim .
+
+ex:topic-algebra a owl:NamedIndividual,
+        ex:Topic ;
+    rdfs:label "Алгебра"@ru ;
+    ex:code "algebra" .
+
+ex:topic-nlp a owl:NamedIndividual,
+        ex:Topic ;
+    rdfs:label "Обработка текстов"@ru ;
+    ex:code "nlp" ;
+    ex:relatedTo ex:topic-graphs .
+
+ex:topic-numerical a owl:NamedIndividual,
+        ex:Topic ;
+    rdfs:label "Численные методы"@ru ;
+    ex:code "numerical" ;
+    ex:relatedTo ex:topic-algebra .
+
+ex:topic-optim a owl:NamedIndividual,
+        ex:Topic ;
+    rdfs:label "Оптимизация"@ru ;
+    ex:code "optim" ;
+    ex:relatedTo ex:topic-numerical .
+
+ex:dataset-keyphrases-cs-math-ru a owl:NamedIndividual,
+        ex:Dataset ;
+    rdfs:label "Keyphrases CS&Math Russian"@ru ;
+    rdfs:seeAlso <https://doi.org/10.17632/dv3j9wc59v.1> .
+
+ex:Publication a owl:Class .

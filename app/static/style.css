@@ -30,3 +30,12 @@ main.wrap{grid-template-columns:1fr;gap:14px;margin-top:18px}aside{display:grid;
 body,nav button,.actions button,.filters *{font-size:13px}h3{font-size:19px}article,dialog{padding:15px}
 .filters input{flex-basis:100%}.filters select{flex:1;min-width:0}.top b{font-size:23px}.actions button:last-child{margin:0}
 aside label{font-size:12px;margin-top:6px}.side p{font-size:12px}h1{font-size:28px}}
+
+[hidden]{display:none!important}
+nav{gap:4px}nav button{padding:9px 10px}
+#adjacent{font-size:14px;color:#116759}
+#qa,#answer{margin-top:20px}
+#error{background:#ffead9;padding:12px;color:#7e290c}
+textarea{width:100%;padding:14px;min-height:84px;font:inherit;resize:vertical;border:1px solid #85a39b;border-radius:9px;margin-bottom:8px}
+[disabled]{opacity:.65}
+@media(max-width:1030px){.top,nav{flex-wrap:wrap}.top{padding:12px 0}nav{width:100%;order:3}nav button{padding:6px}}

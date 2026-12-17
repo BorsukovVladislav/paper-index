@@ -1,0 +1,1 @@
+"""Scientific publication recommendation prototype."""

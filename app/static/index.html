@@ -3,27 +3,33 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Индекс · Научные публикации</title>
 <link rel="stylesheet" href="static/style.css">
-<script defer src="data/papers.js"></script><script defer src="core.js"></script>
-<script defer src="static/app.js"></script></head><body>
+
+<script defer src="static/index.js"></script></head><body>
 <header><div class="wrap top"><b><i>И</i> Индекс</b>
 <nav><button data-view="feed" class="active">Для меня</button><button data-view="all">Каталог</button>
-<button data-view="saved">Сохранённые</button><button data-view="history">Оценки</button></nav>
+<button data-view="saved">Сохранённые</button><button data-view="history">Оценки</button><button data-view="ask">Вопрос по статьям</button></nav>
 <select id="profile" aria-label="Профиль"><option value="personal">Мой профиль</option>
 <option value="science">Тексты и данные</option><option value="math">Математика</option></select></div></header>
 <main class="wrap"><aside><div class="side"><h2>Мои интересы</h2>
 <p>Выберите, какие темы показывать чаще.</p><div id="sliders"></div>
 <button class="subtle" id="reset">Обнулить веса</button></div>
 <div class="side"><h2>Способ подбора</h2><select id="mode" aria-label="Способ подбора">
-<option value="mix">Слова и фрагменты</option><option value="word">Только слова</option>
-<option value="gram">Только фрагменты</option><option value="year">По году</option></select>
-<p id="info"></p></div></aside>
+<option value="mix">TF-IDF + E5</option><option value="word">TF-IDF</option>
+<option value="dense">E5</option><option value="year">По году</option></select>
+<p id="info"></p></div><div class="side"><h2>Система</h2><p id="status">Подключение…</p>
+<p><a href="/docs" target="_blank">Swagger UI</a> · <a href="/health" target="_blank">Статус API</a></p></div></aside>
 <section><div class="line"><h1 id="heading">Для меня</h1><button id="export" hidden>Скачать RIS</button></div>
 <p id="intro"></p>
-<div class="filters"><input type="search" aria-label="Поиск" id="query" placeholder="Название, термин или автор">
+<p role="alert" id="error" hidden></p>
+<div id="qa" hidden>
+<form id="askform"><textarea required minlength="4" maxlength="300" id="question" aria-label="Вопрос" placeholder="Например, как ранжировали инциденты на железной дороге?"></textarea>
+<div class="line"><button class="on" type="submit">Получить ответ</button><button type="button" id="find">Найти фрагменты</button></div></form>
+<div id="answer" aria-live="polite"></div></div>
+<div id="catalog"><div class="filters"><input type="search" aria-label="Поиск" id="query" placeholder="Название, термин или автор">
 <select id="topic" aria-label="Тема"><option value="">Все темы</option></select>
 <select id="year" aria-label="Год"><option value="0">Все годы</option></select></div>
-<div id="count" aria-live="polite"></div><div id="list"></div><button id="more">Показать ещё</button>
-</section></main>
+<div id="adjacent"></div><div id="count" aria-live="polite"></div><div id="list"></div><button id="more">Показать ещё</button>
+</div></section></main>
 <footer class="wrap">Индекс · 144 русскоязычные аннотации · Д. Морозов и А. Глазкова, Keyphrases CS&amp;Math Russian ·
 <a href="https://doi.org/10.17632/dv3j9wc59v.1">Данные</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
 <dialog id="detail"><form method="dialog"><button>Закрыть</button></form><div id="content"></div></dialog>

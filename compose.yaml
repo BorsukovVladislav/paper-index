@@ -1,0 +1,51 @@
+name: paper-index
+services:
+  graph:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/${GRAPH_PASSWORD:?Run scripts/setup.py}
+      NEO4J_server_memory_heap_initial__size: 128m
+      NEO4J_server_memory_heap_max__size: 256m
+      NEO4J_server_memory_pagecache_size: 64m
+    volumes:
+      - graph-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:7474/"]
+      interval: 6s
+      timeout: 10s
+      retries: 25
+  qwen:
+    build:
+      context: .
+      dockerfile: Dockerfile.qwen
+    command: ["/llama/llama-server", "-m", "/weights/qwen.gguf", "--alias", "qwen2.5-1.5b-instruct", "--host", "0.0.0.0", "--port", "8928", "-t", "4", "-c", "3072", "-np", "1", "-ngl", "0", "--no-webui"]
+    environment:
+      LD_LIBRARY_PATH: /llama
+    volumes:
+      - ./models/llama:/llama:ro
+      - ${QWEN_FILE:-./models/qwen.gguf}:/weights/qwen.gguf:ro
+  api:
+    build: .
+    environment:
+      GRAPH_PASSWORD: ${GRAPH_PASSWORD}
+      INDEX_PASSWORD: ${INDEX_PASSWORD:?Run scripts/setup.py}
+      RAG_QWEN_URL: http://qwen:8928
+    ports:
+      - "127.0.0.1:8338:8328"
+    depends_on:
+      graph:
+        condition: service_healthy
+      qwen:
+        condition: service_started
+    volumes:
+      - ./data:/workspace/data:ro
+      - ./models/e5:/workspace/models/e5:ro
+      - ./state:/workspace/state
+      - ./results:/workspace/results
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8328/health',timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 15
+volumes:
+  graph-data:

@@ -1,0 +1,12 @@
+{
+  "catalog": "8ac64ebd1706425cdcc2b059b7076560053ea03567da09cb8cabdce13bd59c02",
+  "mode": "mix",
+  "code_sha256": "9817fdba6f954c834386811ecf87da72985e1c803392bf5d1e09fd555948a99b",
+  "validation": {
+    "p5": 0.809259,
+    "p10": 0.739815,
+    "recall10": 0.356137,
+    "ndcg10": 0.773314,
+    "mrr10": 0.94213
+  }
+}

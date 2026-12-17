@@ -1,13 +1,29 @@
 'use strict';
-(() => {
+(async () => {
   const $ = id => document.getElementById(id);
-  const items = globalThis.PAPERS;
-  const {topics,indexPapers,matches} = globalThis.IndexEngine;
-  const engine = indexPapers(items);
-  const defaults = {personal:{}, science:{nlp:5,ml:3}, math:{algebra:4,numerical:5}};
-  let state, view = 'feed', limit = 8, persistent = true;
-  const memory = {};
-  const key = () => 'paper-index:v1:' + $('profile').value;
+  const fail = err => {
+    $('error').hidden = false;
+    $('error').textContent = err.message || 'Ошибка соединения';
+  };
+  async function api(url, method='GET', body) {
+    const res = await fetch(url,{method,headers:{'Content-Type':'application/json'},
+      body:body ? JSON.stringify(body):undefined});
+    const data = await res.json();
+    if (!res.ok) throw new Error(typeof data.detail==='string' ? data.detail : 'Ошибка запроса. Обновите страницу.');
+    return data;
+  }
+  const {topics,papers:items,related} = await api('/catalog');
+  const health = await api('/health');
+  $('status').textContent = health.publications+' статей · '+health.fragments+
+    ' фрагментов · E5, '+health.dimension+' признака · Qwen '+(health.qwen?'доступна':'отключена');
+  const norm = s => s.toLowerCase().replaceAll('ё','е');
+  function matches(p,query,topic,year) {
+    const text=norm([p.title,p.abstract,p.authors,p.keywords,p.journal].join(' '));
+    return (!topic || topic===p.topic) && p.year>=Number(year) &&
+      norm(query).trim().split(/\s+/).every(term=>text.includes(term));
+  }
+  const all=items.map(p=>({p})).sort((a,b)=>b.p.year-a.p.year || a.p.id.localeCompare(b.p.id));
+  let state, view='feed', limit=8, feed=[], queue=Promise.resolve(), revision=0;
   const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const fixed = x => x.toFixed(3).replace('.',',');
   const nav = [...document.querySelectorAll('nav button')];
@@ -15,21 +31,30 @@
   for (let y=2021;y>=2008;y--) $('year').add(new Option('С '+y,y));
 
   function save() {
-    memory[key()] = state;
-    try { localStorage.setItem(key(),JSON.stringify(state)); }
-    catch { persistent = false; }
-    render();
+    const name=$('profile').value, data=JSON.parse(JSON.stringify(state)), ticket=++revision;
+    $('error').hidden=true;
+    queue=queue.then(async()=>{
+      await api('/profiles/'+name,'PUT',data);
+      if (revision!==ticket) return;
+      const result=await api('/recommendations/'+name);
+      if (revision===ticket) { feed=result; render(); }
+    }).catch(fail);
   }
-  function load() {
-    let saved;
-    try { saved = JSON.parse(localStorage.getItem(key())); }
-    catch { persistent = false; }
-    state = memory[key()] || saved || {
-      weights:{...defaults[$('profile').value]},ratings:{},saved:[],mode:'mix'
-    };
-    $('mode').value = state.mode;
-    sliders();
-    switchView('feed');
+  async function load() {
+    const name=$('profile').value, ticket=++revision;
+    $('profile').disabled=true;
+    document.querySelector('main').inert=true;
+    try {
+      await queue;
+      const [data, result]=await Promise.all([api('/profiles/'+name),api('/recommendations/'+name)]);
+      if (revision!==ticket) return;
+      state=data;
+      feed=result;
+      $('mode').value=state.mode;
+      sliders();
+      switchView('feed');
+    } catch (e) { fail(e); }
+    finally { $('profile').disabled=false; document.querySelector('main').inert=false; }
   }
   function sliders() {
     $('sliders').replaceChildren();
@@ -61,7 +86,7 @@
     const parts = [];
     if (r.bonus) parts.push('Вес темы '+state.weights[r.p.topic]+' из 5');
     if (r.source) parts.push('По вашей оценке «'+escape(r.source.title)+'»');
-    if (r.common?.length) parts.push('Общие слова: '+escape(r.common.join(', ')));
+    if (r.common?.length) parts.push('Общие основы слов: '+escape(r.common.join(', ')));
     if (r.penalty) parts.push('Учтена отрицательная оценка');
     if (full && parts.length) parts.push('Расчёт: '+fixed(r.positive)+' − '+fixed(r.penalty)+
       ' + '+fixed(r.bonus)+' = '+fixed(r.score)+' (с округлением)');
@@ -88,9 +113,13 @@
     const n = Object.keys(state.ratings).length;
     const weighted = Object.values(state.weights).some(Boolean);
     $('heading').textContent = nav.find(b=>b.dataset.view===view).textContent;
-    $('info').textContent = 'Оценок: '+n+' · Сохранено: '+state.saved.length+
-      (persistent?'':'. Хранение доступно только до закрытия страницы.');
+    $('info').textContent = 'Оценок: '+n+' · Сохранено: '+state.saved.length+' · Neo4j';
+    $('qa').hidden = view!=='ask';
+    $('catalog').hidden = view==='ask';
+    const near=related[$('topic').value] || [];
+    $('adjacent').textContent=near.length ? 'Связанные темы по онтологии: '+near.map(t=>topics[t]).join(', '):'';
     $('intro').textContent = {
+      ask:'Поиск по аннотациям в ChromaDB. Ответ локальной модели Qwen можно сверить с фрагментами.',
       feed: state.mode==='year' ? 'Сначала новые публикации. Веса и оценки не влияют на порядок.' :
         n || weighted ? 'Подборка по интересам. Откройте статью, чтобы увидеть расчёт балла.' :
         'Пока статьи отсортированы по году. Выберите тему слева или оцените публикацию.',
@@ -99,7 +128,7 @@
       saved:'В файл RIS попадут все сохранённые статьи этого профиля.'
     }[view];
     $('export').hidden = view!=='saved' || !state.saved.length;
-    rows = (view==='feed' ? engine.rank(state) : engine.rank({mode:'year'}))
+    rows = (view==='feed' ? feed : all)
       .filter(({p})=>view==='saved' ? state.saved.includes(p.id) : view!=='history' || state.ratings[p.id])
       .filter(({p})=>matches(p,$('query').value,$('topic').value,$('year').value));
     $('count').textContent = 'Найдено: '+rows.length+'   /   Показано: '+Math.min(rows.length,limit);
@@ -142,5 +171,23 @@
   $('reset').onclick = ()=>{state.weights={};sliders();save();};
   $('more').onclick = ()=>{limit+=8;render();};
   $('profile').onchange = load;
-  load();
-})();
+  async function answer(generate) {
+    if (!$('askform').reportValidity()) return;
+    const target=$('answer');
+    target.textContent=generate?'Qwen готовит ответ по найденным фрагментам…':'Идёт поиск…';
+    const buttons=$('askform').querySelectorAll('button');
+    buttons.forEach(b=>b.disabled=true);
+    try {
+      const data=await api(generate?'/ask':'/search','POST',{text:$('question').value});
+      const sources=generate?data.sources:data;
+      target.innerHTML=(generate?'<article><div class="meta">Qwen2.5 · '+data.seconds+' с</div><h3>'+
+          escape(data.answer)+'</h3></article>':'')+
+        (sources.length?sources.map((p,i)=>'<article><h3>['+(i+1)+'] '+escape(p.title)+
+         '</h3><p>'+escape(p.passage)+'</p></article>').join(''):'Нет достаточно близких фрагментов.');
+    } catch(e) {target.textContent=e.message;}
+    finally {buttons.forEach(b=>b.disabled=false);}
+  }
+  $('askform').onsubmit=e=>{e.preventDefault();answer(true);};
+  $('find').onclick=()=>answer(false);
+  await load();
+})().catch(err=>{document.getElementById('intro').textContent=err.message;});
