@@ -28,7 +28,6 @@ services:
     build: .
     environment:
       GRAPH_PASSWORD: ${GRAPH_PASSWORD}
-      INDEX_PASSWORD: ${INDEX_PASSWORD:?Run scripts/setup.py}
       RAG_QWEN_URL: http://qwen:8928
     ports:
       - "127.0.0.1:8338:8328"

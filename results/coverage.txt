@@ -2,11 +2,11 @@ Name               Stmts   Miss  Cover
 --------------------------------------
 app/__init__.py        0      0   100%
 app/embedding.py      21     14    33%
-app/engine.py         95      3    97%
+app/engine.py         95      5    95%
 app/evaluate.py       58     15    74%
 app/generator.py      50      5    90%
 app/graph.py          33     16    52%
 app/index.py          48     36    25%
-app/main.py          122     11    91%
+app/main.py          114     11    90%
 --------------------------------------
-TOTAL                427    100    77%
+TOTAL                419    102    76%

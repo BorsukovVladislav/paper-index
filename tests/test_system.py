@@ -107,7 +107,7 @@ def test_citations(monkeypatch,refs):
 
 @pytest.fixture
 def client(data,monkeypatch):
-    monkeypatch.setenv("INDEX_PASSWORD","unit-test")
+    monkeypatch.setattr(main, "release", lambda sha: "mix")
     lib=SimpleNamespace(rank=data,db=MagicMock(),sha=engine.load()[1])
     lib.db.count.return_value=168
     lib.search=lambda question: []
@@ -117,14 +117,13 @@ def client(data,monkeypatch):
     monkeypatch.setattr(main,"Profiles",lambda *a:mock)
     monkeypatch.setattr(main.QwenGenerator,"health",lambda self:True)
     with TestClient(main.app) as test:
-        test.auth=("reader","unit-test")
         yield test
 
 
 def test_endpoints(client):
     for path in ("/","/health","/docs","/openapi.json","/profiles/math","/catalog","/recommendations/personal"):
         assert client.get(path).status_code==200
-    assert client.get("/catalog",auth=("reader","wrong")).status_code==401
+    assert "securitySchemes" not in client.get("/openapi.json").json()["components"]
     assert client.get("/profiles/other").status_code==422
     assert client.post("/ask",json={"text":"вопрос"}).json()["answer"]==generator.NO_EVIDENCE
     assert client.post("/ask",json={"text":"     "}).status_code==422

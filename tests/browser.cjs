@@ -2,10 +2,9 @@ const {chromium} = require('playwright');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const origin='http://127.0.0.1:8338';
-const password=fs.readFileSync('.env','utf8').match(/^INDEX_PASSWORD=(\S+)/m)[1];
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
-  const context=await browser.newContext({httpCredentials:{username:'reader',password,origin},
+  const context=await browser.newContext({
     viewport:{width:1200,height:840},deviceScaleFactor:1.35});
   const page=await context.newPage();
   const api=context.request;

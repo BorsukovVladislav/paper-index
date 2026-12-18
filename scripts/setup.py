@@ -64,7 +64,6 @@ if __name__ == "__main__":
     if not env.exists():
         with env.open("x", encoding="ascii") as out:
             os.chmod(env, 0o600)
-            for key in ("GRAPH_PASSWORD", "INDEX_PASSWORD"):
-                print(key + "=" + secrets.token_hex(14), file=out)
+            print("GRAPH_PASSWORD=" + secrets.token_hex(14), file=out)
     (ROOT / "state").mkdir(exist_ok=True)
-    print("Ready. Local user: reader. See INDEX_PASSWORD in .env.")
+    print("Ready.")

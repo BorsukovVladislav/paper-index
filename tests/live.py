@@ -1,5 +1,4 @@
 """Read-only live service smoke test, with timings for the 12 annotated queries."""
-from base64 import b64encode
 import json
 from pathlib import Path
 from statistics import median
@@ -8,15 +7,10 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-env = dict(line.split("=", 1) for line in (ROOT / ".env").read_text().splitlines()
-           if "=" in line and not line.startswith("#"))
-auth = b64encode(("reader:" + env["INDEX_PASSWORD"]).encode()).decode()
 
 
-def call(path, text=None, login=True):
+def call(path, text=None):
     headers = {"Content-Type": "application/json"}
-    if login:
-        headers["Authorization"] = "Basic " + auth
     body = json.dumps({"text": text}).encode() if text else None
     request = Request("http://127.0.0.1:8338" + path, data=body, headers=headers)
     with urlopen(request, timeout=100) as response:
@@ -26,13 +20,14 @@ def call(path, text=None, login=True):
 if __name__ == "__main__":
     health = call("/health")
     assert health["status"] == "ok" and health["publications"] == 144
-    for path, text, login, expected in [("/catalog",None,False,401),("/search","аб",True,422)]:
-        try:
-            call(path,text,login)
-        except HTTPError as exc:
-            assert exc.code == expected
-        else:
-            raise AssertionError(path)
+    assert len(call("/catalog")["papers"]) == 144
+    assert "securitySchemes" not in call("/openapi.json")["components"]
+    try:
+        call("/search", "аб")
+    except HTTPError as exc:
+        assert exc.code == 422
+    else:
+        raise AssertionError("Invalid search accepted")
     questions = json.loads((ROOT / "data/evaluation.json").read_text(encoding="utf-8"))
     results = []
     for q in questions:

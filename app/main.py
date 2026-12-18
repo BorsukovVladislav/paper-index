@@ -1,18 +1,15 @@
-"""Local authenticated API for ranking, graph profiles and grounded answers."""
+"""Local API for ranking, graph profiles and grounded answers."""
 from collections import Counter
 from contextlib import asynccontextmanager
 import logging
-import os
-from secrets import compare_digest
 from threading import BoundedSemaphore, Lock
 from time import perf_counter
 from typing import Literal
 from urllib.error import URLError
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import FileResponse
-from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -23,17 +20,10 @@ from .index import Library
 
 STATIC = ROOT / "app/static"
 LOG = logging.getLogger("uvicorn.error")
-AUTH = HTTPBasic()
 SLOT = BoundedSemaphore(1)
 COUNTS = Counter()
 LOCK = Lock()
 Profile = Literal["personal", "science", "math"]
-
-
-def reader(credentials: HTTPBasicCredentials = Depends(AUTH)):
-    if credentials.username != "reader" or not compare_digest(
-            credentials.password.encode(), os.environ["INDEX_PASSWORD"].encode()):
-        raise HTTPException(401, "Проверьте логин и пароль", headers={"WWW-Authenticate":"Basic"})
 
 
 @asynccontextmanager
@@ -55,7 +45,6 @@ async def startup(app):
 app = FastAPI(title="Индекс · Научные публикации", version="2.0", lifespan=startup,
               docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
-secure = [Depends(reader)]
 
 
 class Preferences(BaseModel):
@@ -82,7 +71,7 @@ async def measure(request: Request, call_next):
     return response
 
 
-@app.get("/", include_in_schema=False, dependencies=secure)
+@app.get("/", include_in_schema=False)
 def home():
     return FileResponse(STATIC / "index.html")
 
@@ -113,19 +102,19 @@ def health():
                 mode=s.default, catalog=s.lib.sha)
 
 
-@app.get("/metrics", tags=["Состояние"], dependencies=secure, summary="Счётчики запросов и кэша")
+@app.get("/metrics", tags=["Состояние"], summary="Счётчики запросов и кэша")
 def metrics():
     with LOCK:
         return dict(COUNTS, cache=app.state.lib.search.cache_info()._asdict())
 
 
-@app.get("/catalog", tags=["Каталог"], dependencies=secure, summary="Публикации и связи тем из OWL")
+@app.get("/catalog", tags=["Каталог"], summary="Публикации и связи тем из OWL")
 def catalog():
     s = app.state
     return dict(papers=s.lib.rank.papers, topics=TOPICS, related=s.related, default=s.default)
 
 
-@app.get("/profiles/{name}", tags=["Читатели"], dependencies=secure, summary="Загрузить профиль из Neo4j")
+@app.get("/profiles/{name}", tags=["Читатели"], summary="Загрузить профиль из Neo4j")
 def profile(name: Profile):
     return app.state.db.get(name)
 
@@ -137,28 +126,28 @@ def validate(state):
         raise HTTPException(422, "Проверьте рубрики, веса и идентификаторы")
 
 
-@app.put("/profiles/{name}", tags=["Читатели"], dependencies=secure, summary="Записать оценки, интересы и закладки")
+@app.put("/profiles/{name}", tags=["Читатели"], summary="Записать оценки, интересы и закладки")
 def update(name: Profile, state: Preferences):
     validate(state)
     app.state.db.put(name, state.model_dump())
     return {"ok": True}
 
 
-@app.get("/recommendations/{name}", tags=["Читатели"], dependencies=secure,
+@app.get("/recommendations/{name}", tags=["Читатели"],
          summary="Ранжировать непросмотренные публикации")
 def recommendations(name: Profile):
     state = profile(name)
     return app.state.lib.rank.rank(state["ratings"], state["weights"], state["mode"])
 
 
-@app.post("/search", tags=["Каталог"], dependencies=secure, summary="Найти фрагменты по вопросу")
+@app.post("/search", tags=["Каталог"], summary="Найти фрагменты по вопросу")
 def search(question: Question):
     if len(question.text.strip()) < 4:
         raise HTTPException(422, "Слишком короткий запрос")
     return app.state.lib.search(question.text.strip())
 
 
-@app.post("/ask", tags=["Каталог"], dependencies=secure, summary="Ответить по аннотациям с помощью Qwen")
+@app.post("/ask", tags=["Каталог"], summary="Ответить по аннотациям с помощью Qwen")
 def ask(question: Question):
     sources = search(question)
     if not SLOT.acquire(blocking=False):
