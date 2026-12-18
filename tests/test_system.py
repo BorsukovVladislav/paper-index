@@ -137,3 +137,26 @@ def test_bad_profiles(client,field,value):
 
 def test_profile_update(client):
     assert client.put("/profiles/personal",json={"mode":"word","weights":{"ml":2}}).status_code==200
+
+
+def test_reading(client, monkeypatch):
+    from app import reading
+    from io import BytesIO
+    from urllib.parse import urlsplit
+    papers = {p["id"] for p in engine.load()[0]}
+    for key, entry in reading.SOURCES.items():
+        assert key in papers and entry["article"].startswith("https://")
+        if "pdf" in entry:
+            assert urlsplit(entry["pdf"]).netloc in reading.HOSTS
+    assert client.get("/papers/missing/pdf").status_code == 404
+    key = next(k for k, v in reading.SOURCES.items() if "pdf" in v)
+    fake = MagicMock()
+    monkeypatch.setattr(reading, "build_opener", lambda handler: fake)
+    fake.open.return_value = BytesIO(b"<html>Error</html>")
+    assert client.get(f"/papers/{key}/pdf").status_code == 502
+    fake.open.return_value = BytesIO(b"%PDF-1.6 test\n%%EOF")
+    response = client.get(f"/papers/{key}/pdf")
+    assert response.status_code == 200 and response.content.startswith(b"%PDF-")
+    assert response.headers["content-disposition"] == "inline"
+    with pytest.raises(ValueError):
+        reading.read_pdf("https://example.org/file.pdf")

@@ -2,9 +2,9 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Индекс · Научные публикации</title>
-<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/style.css?v=3">
 
-<script defer src="static/index.js"></script></head><body>
+<script defer src="static/index.js?v=3"></script></head><body>
 <header><div class="wrap top"><b><i>И</i> Индекс</b>
 <nav><button data-view="feed" class="active">Для меня</button><button data-view="all">Каталог</button>
 <button data-view="saved">Сохранённые</button><button data-view="history">Оценки</button><button data-view="ask">Вопрос по статьям</button></nav>
@@ -28,9 +28,18 @@
 <div id="catalog"><div class="filters"><input type="search" aria-label="Поиск" id="query" placeholder="Название, термин или автор">
 <select id="topic" aria-label="Тема"><option value="">Все темы</option></select>
 <select id="year" aria-label="Год"><option value="0">Все годы</option></select></div>
-<div id="adjacent"></div><div id="count" aria-live="polite"></div><div id="list"></div><button id="more">Показать ещё</button>
+<label class="only-pdf"><input type="checkbox" id="only-pdf"> Только с проверенным PDF</label><div id="adjacent"></div><div id="count" aria-live="polite"></div><div id="list"></div><button id="more">Показать ещё</button>
 </div></section></main>
 <footer class="wrap">Индекс · 144 русскоязычные аннотации · Д. Морозов и А. Глазкова, Keyphrases CS&amp;Math Russian ·
 <a href="https://doi.org/10.17632/dv3j9wc59v.1">Данные</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
 <dialog id="detail"><form method="dialog"><button>Закрыть</button></form><div id="content"></div></dialog>
+<dialog id="reader" aria-labelledby="pdf-title">
+  <div class="line"><strong id="pdf-title"></strong><form method="dialog"><button autofocus>Закрыть</button></form></div>
+  <div class="pdf-tools">
+    <a id="pdf-page" target="_blank" rel="noopener noreferrer">Страница статьи</a>
+    <a id="pdf-tab" target="_blank" rel="noopener noreferrer">Открыть PDF отдельно</a>
+  </div>
+  <div id="pdf-status" role="status"></div>
+  <iframe id="pdf-frame" title="Полный текст публикации" hidden></iframe>
+</dialog>
 </body></html>

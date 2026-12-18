@@ -78,6 +78,7 @@
     for (const b of nav) b.classList.toggle('active',b.dataset.view===view);
     $('query').value = $('topic').value = '';
     $('year').value = '0';
+    $('only-pdf').checked=false;
     limit = 8;
     render();
   }
@@ -92,6 +93,58 @@
       ' + '+fixed(r.bonus)+' = '+fixed(r.score)+' (с округлением)');
     return parts.length ? '<div class="why">'+parts.join(' · ')+'</div>' : '';
   }
+  const lookup = new Map(items.map(p=>[p.id,p]));
+  const reading = await api('/static/reading.json');
+  function readActions(id) {
+    const p = lookup.get(id);
+    if (!p) return '';
+    const ref = reading[id];
+    const search = 'https://cyberleninka.ru/search?q='+encodeURIComponent(p.title);
+    const url = ref?.article || search;
+    const label = ref ? 'Читать статью' : 'Найти статью';
+    const title = ref ? 'Открыть оригинал в новой вкладке' : 'Поиск по названию в КиберЛенинке';
+    return '<div class="read-actions"><a class="read-original" target="_blank" rel="noopener noreferrer" href="'+
+      escape(url).replaceAll('"','&quot;')+'" title="'+title+'">'+label+'</a>'+
+      (ref?.pdf ? '<button data-action="pdf" data-id="'+id+'">Читать PDF</button>' :
+        '<span>'+(ref ? 'PDF можно проверить на сайте журнала' : 'Поиск по названию в КиберЛенинке')+'</span>')+'</div>';
+  }
+  let request, activeFile;
+  function unload() {
+    request?.abort();
+    request = null;
+    $('pdf-frame').removeAttribute('src');
+    $('pdf-frame').hidden = true;
+    if (activeFile) URL.revokeObjectURL(activeFile);
+    activeFile = null;
+  }
+  $('reader').addEventListener('close',unload);
+  async function openPdf(id) {
+    unload();
+    const ref = reading[id];
+    const p = lookup.get(id);
+    if (!ref?.pdf || !p) return;
+    const controller = new AbortController();
+    request = controller;
+    $('pdf-title').textContent = p.title;
+    $('pdf-page').href = ref.article;
+    $('pdf-tab').href = ref.pdf;
+    $('pdf-status').textContent = 'Загружаем PDF с сайта издателя…';
+    $('reader').showModal();
+    try {
+      const response = await fetch('/papers/'+encodeURIComponent(id)+'/pdf',{signal:controller.signal});
+      if (!response.ok || response.headers.get('Content-Type')!=='application/pdf') throw Error();
+      const file = await response.blob();
+      if (request!==controller) return;
+      activeFile = URL.createObjectURL(file);
+      $('pdf-tab').href = activeFile;
+      $('pdf-frame').src = activeFile;
+      $('pdf-frame').hidden = false;
+      $('pdf-status').textContent = 'Если документ не отображается, откройте PDF отдельно.';
+    } catch (e) {
+      if (request===controller) $('pdf-status').textContent =
+        'Не удалось показать PDF внутри приложения. Проверьте подключение или откройте оригинал на сайте издателя.';
+    }
+  }
   function card(r,full=false) {
     const {p} = r;
     const mark = state.ratings[p.id];
@@ -103,7 +156,7 @@
       '<h3>'+(full ? escape(p.title) : '<button class="link" data-action="open" data-id="'+p.id+'">'+
       escape(p.title)+'</button>')+'</h3><div class="meta">'+escape(p.authors)+' · '+escape(p.journal)+'</div>'+
       '<p class="'+(full?'':'excerpt')+'">'+escape(p.abstract)+'</p>'+
-      (full && p.keywords ? '<p><b>Ключевые слова</b> · '+escape(p.keywords)+'</p>':'')+reason(r,full)+
+      (full && p.keywords ? '<p><b>Ключевые слова</b> · '+escape(p.keywords)+'</p>':'')+reason(r,full)+readActions(p.id)+
       '<div class="actions">'+btn('like',mark===1?'Интересно ✓':'Интересно',mark===1)+
       btn('dislike',mark===-1?'Не подходит ✓':'Не подходит',mark===-1)+
       btn('save',saved?'В сохранённых':'Сохранить',saved)+'</div>';
@@ -130,6 +183,7 @@
     $('export').hidden = view!=='saved' || !state.saved.length;
     rows = (view==='feed' ? feed : all)
       .filter(({p})=>view==='saved' ? state.saved.includes(p.id) : view!=='history' || state.ratings[p.id])
+      .filter(({p})=>!$('only-pdf').checked || reading[p.id]?.verified)
       .filter(({p})=>matches(p,$('query').value,$('topic').value,$('year').value));
     $('count').textContent = 'Найдено: '+rows.length+'   /   Показано: '+Math.min(rows.length,limit);
     $('list').innerHTML = rows.slice(0,limit).map(r=>'<article>'+card(r)+'</article>').join('') ||
@@ -139,6 +193,7 @@
   document.addEventListener('click',e=>{
     const {action,id} = e.target.dataset;
     if (!action) return;
+    if (action==='pdf') { openPdf(id); return; }
     if (action==='open') {
       $('content').innerHTML = card(rows.find(r=>r.p.id===id),true);
       $('detail').showModal();
@@ -166,7 +221,7 @@
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   };
   nav.forEach(b=>b.onclick=()=>switchView(b.dataset.view));
-  for (const id of ['query','year','topic']) $(id).oninput = ()=>{limit=8;render();};
+  for (const id of ['query','year','topic','only-pdf']) $(id).oninput = ()=>{limit=8;render();};
   $('mode').onchange = ()=>{state.mode=$('mode').value;save();};
   $('reset').onclick = ()=>{state.weights={};sliders();save();};
   $('more').onclick = ()=>{limit+=8;render();};
@@ -183,7 +238,7 @@
       target.innerHTML=(generate?'<article><div class="meta">Qwen2.5 · '+data.seconds+' с</div><h3>'+
           escape(data.answer)+'</h3></article>':'')+
         (sources.length?sources.map((p,i)=>'<article><h3>['+(i+1)+'] '+escape(p.title)+
-         '</h3><p>'+escape(p.passage)+'</p></article>').join(''):'Нет достаточно близких фрагментов.');
+         '</h3><p>'+escape(p.passage)+'</p>'+readActions(p.id)+'</article>').join(''):'Нет достаточно близких фрагментов.');
     } catch(e) {target.textContent=e.message;}
     finally {buttons.forEach(b=>b.disabled=false);}
   }

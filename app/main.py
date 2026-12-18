@@ -17,6 +17,7 @@ from .engine import ROOT, TOPICS, release
 from .generator import QwenGenerator
 from .graph import Profiles, related_topics
 from .index import Library
+from .reading import router as reading_router
 
 STATIC = ROOT / "app/static"
 LOG = logging.getLogger("uvicorn.error")
@@ -44,6 +45,7 @@ async def startup(app):
 
 app = FastAPI(title="Индекс · Научные публикации", version="2.0", lifespan=startup,
               docs_url=None, redoc_url=None)
+app.include_router(reading_router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 

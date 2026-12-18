@@ -3,8 +3,8 @@
   "hits_at_3": 12,
   "warm_requests": 36,
   "cache_hits": 36,
-  "median_ms": 1.78,
-  "p95_ms": 2.75,
+  "median_ms": 2.52,
+  "p95_ms": 3.89,
   "queries": [
     {
       "id": "ru01",
